@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<VBox prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="railwaytransportation.railwaytransportation.UIController.AdminController">
+<TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+    <tabs>
+        <Tab text="Робітники">
+            <VBox spacing="10.0">
+                <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label text="Фильтр:" />
+                    <ComboBox fx:id="filterRoleCombo" promptText="Роль"  prefWidth="150.0" />
+                    <Button text="Застосувати" onAction="#filterEmployees"/>
+                </HBox>
+                <TableView fx:id="employeeTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="empNameCol" text="Ім'я" prefWidth="150.0" />
+                        <TableColumn fx:id="empEmailCol" text="Пошта" prefWidth="150.0" />
+                        <TableColumn fx:id="empPhoneCol" text="Телефон" prefWidth="120.0" />
+                        <TableColumn fx:id="empRoleCol" text="Роль" prefWidth="120.0" />
+                        <TableColumn fx:id="empActionCol" text="Дії" prefWidth="180.0" />
+                    </columns>
+                </TableView>
+                <TitledPane fx:id="employeeFormPane" text="Додати нового робітника" expanded="false">
+                    <GridPane hgap="10.0" vgap="10.0">
+                        <Label text="Ім'я:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="newEmpName" promptText="Ім'я" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Пошта:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                        <TextField fx:id="newEmpEmail" promptText="Пошта" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                        <Label text="Пароль:" fx:id="passLabel" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <PasswordField fx:id="newEmpPass" promptText="Пароль" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <Label text="Роль:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                        <ComboBox fx:id="newEmpRole" promptText="Роль" GridPane.columnIndex="3" GridPane.rowIndex="1" prefWidth="150.0"/>
+
+                        <Label text="Телефон (O):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <TextField fx:id="newEmpPhone" promptText="Телефон" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                        <Button text="Зберегти" fx:id="addEmpBtn" onAction="#addEmployee" GridPane.columnIndex="0" GridPane.rowIndex="3" maxWidth="Infinity"/>
+                    </GridPane>
+                </TitledPane>
+            </VBox>
+        </Tab>
+
+        <Tab text="Рухомий склад">
+            <VBox spacing="10.0">
+                <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label text="Фильтр:" />
+                    <ComboBox fx:id="filterTrainType" promptText="Тип" />
+                    <ComboBox fx:id="filterTrainStatus" promptText="Статус" />
+                    <Button text="Застосувати" onAction="#filterTrains"/>
+                </HBox>
+                <TableView fx:id="trainTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="trainIdCol" text="ID" prefWidth="50.0" />
+                        <TableColumn fx:id="trainTypeCol" text="Тип" prefWidth="120.0" />
+                        <TableColumn fx:id="trainWeightCol" text="Макс. Вага" prefWidth="100.0" />
+                        <TableColumn fx:id="trainStatusCol" text="Статус" prefWidth="120.0" />
+                        <TableColumn fx:id="trainActionCol" text="Дії" prefWidth="180.0" />
+                    </columns>
+                </TableView>
+                <TitledPane fx:id="trainFormPane" text="Додати новий рухомий склад" expanded="false">
+                    <GridPane hgap="10.0" vgap="10.0">
+                        <Label text="Тип:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <ComboBox fx:id="newTrainType" promptText="Тип" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="150.0"/>
+
+                        <Label text="Макс. Вага:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <TextField fx:id="newTrainWeight" promptText="Макс. Вага" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                        <Label text="Макс. Об'єм:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="newTrainVolume" promptText="Макс. Об'єм" GridPane.columnIndex="1"  GridPane.rowIndex="1" />
+
+                        <Label text="Год випуску:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <TextField fx:id="newTrainYear" promptText="Год випуску" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                        <Label text="Статус:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <ComboBox fx:id="newTrainStatus" promptText="Статус" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="150.0"/>
+
+                        <Button text="Зберегти" fx:id="addTrainBtn" onAction="#addTrain" GridPane.columnIndex="0" GridPane.rowIndex="3" maxWidth="Infinity"/>
+                    </GridPane>
+                </TitledPane>
+            </VBox>
+        </Tab>
+
+        <Tab text="Станції">
+            <VBox spacing="10.0">
+                <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label text="Фильтр:" />
+                    <TextField fx:id="searchStationField" promptText="Назва станції" prefWidth="250.0" />
+                    <Button text="Застосувати" onAction="#filterStations"/>
+                </HBox>
+
+                <TableView fx:id="stationTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="stNameCol" text="Назва" prefWidth="200.0" />
+                        <TableColumn fx:id="stCityCol" text="Місто" prefWidth="150.0" />
+                        <TableColumn fx:id="stCountryCol" text="Країна" prefWidth="150.0" />
+                        <TableColumn fx:id="stActionCol" text="Дії" prefWidth="180.0" />
+                    </columns>
+                </TableView>
+
+                <TitledPane fx:id="stationFormPane" text="Додати нову станцію" expanded="false">
+                    <GridPane hgap="10.0" vgap="10.0">
+                        <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+
+                        <Label text="Назва:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="newStName" promptText="Назва" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Місто:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                        <TextField fx:id="newStCity" promptText="Місто" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                        <Label text="Країна:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <TextField fx:id="newStCountry" promptText="Країна" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <Button fx:id="addStationBtn" text="Зберегти" onAction="#addStation"
+                                GridPane.columnIndex="0" GridPane.rowIndex="2"
+                                maxWidth="Infinity"/>
+                    </GridPane>
+                </TitledPane>
+            </VBox>
+        </Tab>
+    </tabs>
+</TabPane>
+<HBox alignment="CENTER" spacing="10.0">
+    <padding>
+        <Insets bottom="15.0" left="10.0" right="10.0" top="5.0" />
+    </padding>
+    <Button fx:id="logoutBtn"
+            text="Вихід"
+            onAction="#handleLogout"
+            prefWidth="120.0" />
+</HBox>
+</VBox>
